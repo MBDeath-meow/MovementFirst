@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: hsl(0 0% 100%);
+    --foreground: hsl(222.2 84% 4.9%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(222.2 84% 4.9%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(222.2 84% 4.9%);
+    --primary: hsl(238 83% 58%);
+    --primary-foreground: hsl(210 40% 98%);
+    --secondary: hsl(210 40% 96%);
+    --secondary-foreground: hsl(222.2 47.4% 11.2%);
+    --muted: hsl(210 40% 96%);
+    --muted-foreground: hsl(215.4 16.3% 46.9%);
+    --accent: hsl(210 40% 96%);
+    --accent-foreground: hsl(222.2 47.4% 11.2%);
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(210 40% 98%);
+    --border: hsl(214.3 31.8% 91.4%);
+    --input: hsl(214.3 31.8% 91.4%);
+    --ring: hsl(238 83% 58%);
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: rgba(0, 0, 0, 0.3);
+    --foreground: hsl(0 0% 98%);
+    --card: rgba(0, 0, 0, 0.4);
+    --card-foreground: hsl(0 0% 98%);
+    --popover: rgba(0, 0, 0, 0.8);
+    --popover-foreground: hsl(0 0% 98%);
+    --primary: hsl(238 83% 58%);
+    --primary-foreground: hsl(0 0% 98%);
+    --secondary: rgba(20, 20, 20, 0.5);
+    --secondary-foreground: hsl(0 0% 98%);
+    --muted: rgba(20, 20, 20, 0.5);
+    --muted-foreground: hsl(0 0% 75%);
+    --accent: rgba(20, 20, 20, 0.5);
+    --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(0 62.8% 30.6%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: rgba(255, 255, 255, 0.1);
+    --input: rgba(20, 20, 20, 0.6);
+    --ring: hsl(238 83% 58%);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased text-foreground transition-colors duration-300;
+    min-height: 100vh;
+  }
+
+  /* Темный фон только в темной теме */
+  html.dark body {
+    background: hsl(0 0% 0%) !important;
+  }
+
+  /* Светлый фон в светлой теме */
+  html:not(.dark) body {
+    background: hsl(0 0% 100%) !important;
+  }
+
+  /* Прозрачные карточки только в темной теме */
+  html.dark .bg-card {
+    background: rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Обычные карточки в светлой теме */
+  html:not(.dark) .bg-card {
+    background: hsl(0 0% 100%) !important;
+    border: 1px solid hsl(214.3 31.8% 91.4%);
+    backdrop-filter: none;
+  }
+
+  /* Диалоги и модальные окна в светлой теме */
+  html:not(.dark) [role="dialog"] {
+    background: transparent !important;
+    border: none !important;
+    color: hsl(222.2 84% 4.9%) !important;
+  }
+
+  html:not(.dark) [data-radix-dialog-content] {
+    background: transparent !important;
+    border: none !important;
+    color: hsl(222.2 84% 4.9%) !important;
+  }
+
+  html:not(.dark) .bg-popover {
+    background: hsl(0 0% 100%) !important;
+    border: 1px solid hsl(214.3 31.8% 91.4%) !important;
+  }
+
+  /* Поля ввода в светлой теме */
+  html:not(.dark) input, 
+  html:not(.dark) textarea {
+    background: hsl(0 0% 100%) !important;
+    border: 1px solid hsl(214.3 31.8% 91.4%) !important;
+    color: hsl(222.2 84% 4.9%) !important;
+  }
+
+  html:not(.dark) input:focus,
+  html:not(.dark) textarea:focus {
+    border-color: hsl(238 83% 58%) !important;
+    box-shadow: 0 0 0 2px hsla(238, 83%, 58%, 0.2) !important;
+  }
+
+  /* Темные диалоги в темной теме */
+  html.dark [role="dialog"] {
+    background: transparent !important;
+    border: none !important;
+    color: hsl(0 0% 98%) !important;
+  }
+
+  html.dark [data-radix-dialog-content] {
+    background: transparent !important;
+    border: none !important;
+    color: hsl(0 0% 98%) !important;
+  }
+
+  html.dark .bg-popover {
+    background: rgba(0, 0, 0, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(12px);
+  }
+  
+  /* Кнопка переключения темы */
+  .bg-background\/80 {
+    background: rgba(16, 24, 40, 0.6) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Анимации для кнопок */
+  button {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(147, 51, 234, 0.3), 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  button:active {
+    transform: translateY(-1px);
+  }
+
+  /* Primary кнопки с градиентом */
+  .bg-primary {
+    background: linear-gradient(135deg, hsl(238 83% 58%) 0%, hsl(270 83% 58%) 100%) !important;
+    border: 1px solid rgba(147, 51, 234, 0.3);
+    box-shadow: 0 4px 15px rgba(147, 51, 234, 0.2);
+  }
+
+  .bg-primary:hover {
+    background: linear-gradient(135deg, hsl(238 83% 65%) 0%, hsl(270 83% 65%) 100%) !important;
+    box-shadow: 0 8px 25px rgba(147, 51, 234, 0.4), 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: rgba(147, 51, 234, 0.6);
+  }
+
+  /* Outline кнопки */
+  .border-input {
+    background: rgba(30, 41, 59, 0.3) !important;
+    border: 1px solid rgba(147, 51, 234, 0.4) !important;
+    backdrop-filter: blur(8px);
+  }
+
+  .border-input:hover {
+    background: rgba(147, 51, 234, 0.1) !important;
+    border-color: rgba(147, 51, 234, 0.7) !important;
+    box-shadow: 0 4px 15px rgba(147, 51, 234, 0.2);
+  }
+
+  /* Ghost кнопки */
+  button[class*="ghost"]:hover {
+    background: rgba(147, 51, 234, 0.15) !important;
+    color: hsl(270 83% 70%);
+  }
+
+  /* Destructive кнопки */
+  .bg-destructive {
+    background: linear-gradient(135deg, hsl(0 62.8% 50%) 0%, hsl(0 62.8% 40%) 100%) !important;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.2);
+  }
+
+  .bg-destructive:hover {
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+  }
+
+  /* Светящиеся эффекты для активных элементов */
+  .ring-ring:focus {
+    box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.3), 0 4px 15px rgba(147, 51, 234, 0.2);
+  }
+
+  /* Анимация для карточек */
+  .bg-card {
+    transition: all 0.3s ease;
+  }
+
+  .bg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(147, 51, 234, 0.1);
+    border-color: rgba(147, 51, 234, 0.3);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+}
